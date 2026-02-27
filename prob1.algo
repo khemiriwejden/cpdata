@@ -1,0 +1,132 @@
+Algorithme SommeElementsDistincts
+
+Variables
+    T1, T2 : tableaux d’entiers
+    n, m : entiers
+    i, j : entiers
+    existe : booléen
+    somme : entier
+
+Début
+
+    somme ← 0
+
+    // Lecture des tailles
+    Lire n
+    Lire m
+
+    // Remplissage des tableaux
+    Pour i ← 0 à n-1 Faire
+        Lire T1[i]
+    FinPour
+
+    Pour i ← 0 à m-1 Faire
+        Lire T2[i]
+    FinPour
+
+    // Parcours T1
+    Pour i ← 0 à n-1 Faire
+        existe ← Faux
+
+        Pour j ← 0 à m-1 Faire
+            Si T1[i] = T2[j] Alors
+                existe ← Vrai
+            FinSi
+        FinPour
+
+        Si existe = Faux Alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    // Parcours T2
+    Pour i ← 0 à m-1 Faire
+        existe ← Faux
+
+        Pour j ← 0 à n-1 Faire
+            Si T2[i] = T1[j] Alors
+                existe ← Vrai
+            FinSi
+        FinPour
+
+        Si existe = Faux Alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    Afficher "La somme des éléments distincts est : ", somme
+
+Fin
+
+
+Procédure dot_product(v1, v2 : tableaux d’entiers, n : entier, ps : entier)
+
+Variables
+    i : entier
+
+Début
+    ps ← 0
+
+    Pour i ← 0 à n-1 Faire
+        ps ← ps + (v1[i] * v2[i])
+    FinPour
+
+Fin
+
+
+Algorithme TestOrthogonalite
+
+Variables
+    n, i, k : entiers
+    v1, v2 : tableaux d’entiers
+    ps : entier
+    nbCouples : entier
+
+Début
+
+    Lire nbCouples
+
+    Pour k ← 1 à nbCouples Faire
+
+        Lire n
+
+        // Lecture vecteur v1
+        Pour i ← 0 à n-1 Faire
+            Lire v1[i]
+        FinPour
+
+        // Lecture vecteur v2
+        Pour i ← 0 à n-1 Faire
+            Lire v2[i]
+        FinPour
+
+        // Appel de la procédure
+        dot_product(v1, v2, n, ps)
+
+        Si ps = 0 Alors
+            Afficher "Les vecteurs sont orthogonaux"
+        Sinon
+            Afficher "Les vecteurs ne sont pas orthogonaux"
+        FinSi
+
+    FinPour
+
+Fin
+
+
+
+Fonction dot_product(v1, v2 : tableaux d’entiers, n : entier) : entier
+
+Variables
+    i, ps : entier
+
+Début
+    ps ← 0
+
+    Pour i ← 0 à n-1 Faire
+        ps ← ps + (v1[i] * v2[i])
+    FinPour
+
+    Retourner ps
+
+Fin
